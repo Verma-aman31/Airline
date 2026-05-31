@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroReserve - Clean Airline Reservation System</title>
+    <!-- Google Fonts Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span>✈</span> AeroReserve
+                </a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Search Flights</a></li>
+                <li><a href="bookings.php" class="nav-link">My Bookings</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+                <li><a href="admin_login.html" class="nav-link" style="border: 1px dashed rgba(255,255,255,0.2)">Admin Panel</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section with Search Background -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Gateway to the World</h1>
+            <p>Search and book flights to hundreds of destinations worldwide with ease and premium comfort.</p>
+        </div>
+    </section>
+
+    <!-- Search Card Form Section -->
+    <div class="search-card-container">
+        <div class="search-card">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; color: var(--text-primary);">Search Flights</h2>
+            
+            <form action="search_results.php" method="GET" id="searchForm" class="search-form">
+                <div class="form-group">
+                    <label for="departure_city">From (Departure City)</label>
+                    <select name="departure_city" id="departure_city" required>
+                        <option value="" disabled selected>Select Departure City</option>
+                        <!-- Indian Cities (6) -->
+                        <option value="Bangalore">Bangalore (BLR), India</option>
+                        <option value="Chennai">Chennai (MAA), India</option>
+                        <option value="Delhi">Delhi (DEL), India</option>
+                        <option value="Hyderabad">Hyderabad (HYD), India</option>
+                        <option value="Kolkata">Kolkata (CCU), India</option>
+                        <option value="Mumbai">Mumbai (BOM), India</option>
+                        <!-- World Cities (10) -->
+                        <option value="Cairo">Cairo (CAI), Egypt</option>
+                        <option value="Cape Town">Cape Town (CPT), South Africa</option>
+                        <option value="London">London (LHR), UK</option>
+                        <option value="New York">New York (JFK), USA</option>
+                        <option value="Paris">Paris (CDG), France</option>
+                        <option value="Rio de Janeiro">Rio de Janeiro (GIG), Brazil</option>
+                        <option value="Singapore">Singapore (SIN), Singapore</option>
+                        <option value="Sydney">Sydney (SYD), Australia</option>
+                        <option value="Tokyo">Tokyo (HND), Japan</option>
+                        <option value="Toronto">Toronto (YYZ), Canada</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="arrival_city">To (Arrival City)</label>
+                    <select name="arrival_city" id="arrival_city" required>
+                        <option value="" disabled selected>Select Arrival City</option>
+                        <!-- Indian Cities (6) -->
+                        <option value="Bangalore">Bangalore (BLR), India</option>
+                        <option value="Chennai">Chennai (MAA), India</option>
+                        <option value="Delhi">Delhi (DEL), India</option>
+                        <option value="Hyderabad">Hyderabad (HYD), India</option>
+                        <option value="Kolkata">Kolkata (CCU), India</option>
+                        <option value="Mumbai">Mumbai (BOM), India</option>
+                        <!-- World Cities (10) -->
+                        <option value="Cairo">Cairo (CAI), Egypt</option>
+                        <option value="Cape Town">Cape Town (CPT), South Africa</option>
+                        <option value="London">London (LHR), UK</option>
+                        <option value="New York">New York (JFK), USA</option>
+                        <option value="Paris">Paris (CDG), France</option>
+                        <option value="Rio de Janeiro">Rio de Janeiro (GIG), Brazil</option>
+                        <option value="Singapore">Singapore (SIN), Singapore</option>
+                        <option value="Sydney">Sydney (SYD), Australia</option>
+                        <option value="Tokyo">Tokyo (HND), Japan</option>
+                        <option value="Toronto">Toronto (YYZ), Canada</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="departure_date">Departure Date</label>
+                    <input type="date" name="departure_date" id="departure_date" required>
+                </div>
+                
+                <div class="search-btn-container">
+                    <button type="submit" class="search-btn">Find Flights</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Features Showcase Section -->
+    <main>
+        <section style="margin-top: 40px; text-align: center;">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 30px;">Why Fly with AeroReserve?</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 20px;">
+                <div class="card" style="margin-bottom: 0; text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">🛡️</div>
+                    <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Safe & Secure Booking</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Your flight tickets and personal information are securely stored using advanced DB protocols.</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 0; text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">⚡</div>
+                    <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Instant E-Tickets</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Get immediate PNR confirmations and download your boarding passes instantly after booking.</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 0; text-align: center;">
+                    <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">🔄</div>
+                    <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Easy Cancellations</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Plans changed? No worries. Cancel your booking online in a single click from your history page.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 AeroReserve Inc. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Set date input minimum value to today's date using JS dynamically
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('departure_date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+    </script>
+</body>
+</html>

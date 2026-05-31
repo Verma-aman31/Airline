@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AeroReserve</title>
+    <!-- Google Fonts Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span>✈</span> AeroReserve
+                </a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Search Flights</a></li>
+                <li><a href="bookings.php" class="nav-link">My Bookings</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link active">Register</a></li>
+                <li><a href="admin_login.html" class="nav-link" style="border: 1px dashed rgba(255,255,255,0.2)">Admin Panel</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Success/Error alert injection point -->
+    <div id="alert-container" style="max-width: 1200px; margin: 20px auto 0 auto; padding: 0 20px;"></div>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Create an Account</h2>
+            <p>Join AeroReserve to book and manage flights</p>
+        </div>
+        
+        <div class="auth-body">
+            <form action="register_action.php" method="POST" id="registerForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" placeholder="e.g. johndoe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" name="email" id="email" placeholder="e.g. john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="At least 6 characters" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" name="confirm_password" id="confirm_password" placeholder="Repeat your password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign Up</button>
+            </form>
+        </div>
+        
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 AeroReserve Inc. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+            const alertContainer = document.getElementById('alert-container');
+
+            if (error) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span>✗</span> ${decodeURIComponent(error.replace(/\+/g, ' '))}
+                    </div>
+                `;
+            } else if (success) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✓</span> ${decodeURIComponent(success.replace(/\+/g, ' '))}
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

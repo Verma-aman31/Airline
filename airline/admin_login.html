@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access - AeroReserve</title>
+    <!-- Google Fonts Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span>✈</span> AeroReserve
+                </a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Search Flights</a></li>
+                <li><a href="bookings.php" class="nav-link">My Bookings</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+                <li><a href="register.html" class="nav-link">Register</a></li>
+                <li><a href="admin_login.html" class="nav-link active" style="border: 1px dashed rgba(255,255,255,0.2)">Admin Panel</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Success/Error alert injection point -->
+    <div id="alert-container" style="max-width: 1200px; margin: 20px auto 0 auto; padding: 0 20px;"></div>
+
+    <div class="auth-container">
+        <div class="auth-header" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+            <h2>Admin Portal</h2>
+            <p>Sign in to manage flights, rates, schedules and capacity</p>
+        </div>
+        
+        <div class="auth-body">
+            <form action="admin_login_action.php" method="POST" id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">Admin Username</label>
+                    <input type="text" name="username" id="username" placeholder="e.g. admin" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Enter administrative password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit" style="background-color: var(--secondary);">Admin Access</button>
+            </form>
+        </div>
+        
+        <div class="auth-footer">
+            Looking for user reservation? <a href="login.html">User login</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 AeroReserve Inc. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+            const alertContainer = document.getElementById('alert-container');
+
+            if (error) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span>✗</span> ${decodeURIComponent(error.replace(/\+/g, ' '))}
+                    </div>
+                `;
+            } else if (success) {
+                alertContainer.innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✓</span> ${decodeURIComponent(success.replace(/\+/g, ' '))}
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
